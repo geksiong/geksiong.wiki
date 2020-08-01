@@ -4,7 +4,9 @@
 
 #### TLDR;
 
-> Just go to https://adoptopenjdk.net for your Java needs, unless you are working for a client who can only use certified binaries, need commercial support, or has to use a legacy version of Java.
+> I would say use AdoptOpenJDK's builds (https://adoptopenjdk.net), unless you are working for a client who can only use certified binaries, need commercial support, or has to use a legacy version of Java.
+
+> But most of us probably has Oracle's OpenJDK builds installed on our machine.
 
 ## The Many Flavours of Java
 
@@ -22,24 +24,25 @@
 - Website: https://jdk.java.net
 - This is OpenJDK built by Oracle, but not branded Oracle. Oracle JDK is actually something else.
   - available for Windows/Linux/MacOS, and _sometimes_ Alpine Linux
-- Only the current version are available. _No LTS_.
+- Only the current version is available on the website. **No LTS**.
 - the Linux builds downloadable here are just _"Reference Implementations"_
     - just get them from your distro's offiicial package manager
-- As of Java 11, the code base is identical to Oracle JDK (but read below)
-- According to Wikipedia, these are supposedly TCK tested (I'm not so sure about this though)
+- I believe the major distros are all bundling Oracle's OpenJDK builds (see below)
+- As of Java 11, the code base is identical to Oracle JDK (not exactly true, read below)
+- According to Wikipedia, these are supposedly TCK tested _(I'm not so sure about this though. If someone finds definitive proof of this please let me know)_
 - Free for personal use or training. **No commercial support**
 
 ### AdoptOpenJDK
 
 - Website: https://adoptopenjdk.net/
-- This is by a group of Java User Group members, which includes Microsoft, Pivotal, Red Hat, etc
+- AdoptOpenJDK is founded by a group of Java User Group members, which includes IBM, Microsoft, Pivotal, Red Hat, etc
 - Two engines: Hotspot vs OpenJ9
     - OpenJ9 is apparently more memory-efficient for production use?
-    - _to study further_
+    - _need to study this further_
 - There is Long Term Support, e.g. Java 8 and 11 are LTS
 - You can use this in production, optional commercial support available from IBM
-- Note that these are not TCK certified.
-- _Just get your JDKs from here_
+- _Note that these are not TCK certified_
+- It makes sense to me to go with this, due to the LTS
 
 ### OpenJDK builds by Other vendors
 
@@ -54,15 +57,20 @@
   - but _there are some differences_. Some are intentional (and cosmetic), while some are Oracle's own decision to implement first while still discussing with OpenJDK contributors
       - details here: [https://blogs.oracle.com/java-platform-group/oracle-jdk-releases-for-java-11-and-later](https://blogs.oracle.com/java-platform-group/oracle-jdk-releases-for-java-11-and-later)
 
+## Installing AdoptOpenJDK
+
+- I believe the major Linux distros are actually distributing Oracle's OpenJDK builds in their package repositories. AdoptOpenJDK has its own rpm and deb repositories.
+- On MacOS, "java" and "openjdk" on Homebrew also installs Oracle's OpenJDK builds. There is another adoptopenjdk cask on Homebrew. As with many homebrew packages, they are packaged by contributors, not official.
+- AdoptOpenJDK has official Docker images based on Alpine Linux.
 
 ## App Server Support
 
-> I'll just focus on Apache Tomcat here
+> I'll just focus on Apache Tomcat here.
 
 - Tomcat 8.5 - Java 7 and later
 - Tomcat 9 - Java 8 and later
 - Tomcat 10 (currently still alpha) - Java 8 and later
-- So the current gen of Tomcat still can run on Java 8
+- So the current generation of Tomcat still can run on Java 8
 
 ## Where's the JRE?
 
@@ -86,11 +94,11 @@
     - For **Java 10**, make sure it understands the `UseContainerSupport` (update to latest) and just run it.
     - For **OpenJ9** (for now) set the limits using `-Xmx`, but soon there will be a version that understands the `UseContainerSupport` flag.
 
-## Some notable differences between the JDK versions
+## Difference between Java versions
 
-> Not listing everything here. Just some info I gathered from various articles
+> Below are some notable differences between the JDK versions. I'm not listing everything here. Just some info I gathered from various articles.
 
-- Note that Java is backwards compatible, what you know now can definitely still be used in future versions
+- Java is backwards compatible, what you know now can definitely still be used in future versions
 - Below are some notable new features brought by each version of Java. Note that there are also removed features, which may affect your decision if you depend on them.
 - **Java 8** (many changes)
     - lambdas
@@ -144,6 +152,13 @@
 - Not a Java transpiler! It compiles directly to the JVM
 - Produces Java 6 bytecode by default
 - Currently can target Java 8 to 13
+- I'm not aware of any Kotlin-to-Java transpiler at this moment.
+
+## Conclusion
+
+- Since AdoptOpenJDK offers LTS versions of the JDK, it makes sense to go with them.
+- On Linux, using a particular (Oracle) OpenJDK version shouldn't be a problem since you can always get a particular version from the package repositories. On MacOS there's Homebrew.
+- Windows users are in a bit of a quandary since Oracle only publishes the current version. Not saying there are no ways to get the version you want, but please know your sources.
 
 ## References
 
