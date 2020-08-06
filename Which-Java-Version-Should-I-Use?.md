@@ -61,7 +61,8 @@
 
 - I believe the major Linux distros are actually distributing Oracle's OpenJDK builds in their package repositories. AdoptOpenJDK has its own rpm and deb repositories.
 - On MacOS, "java" and "openjdk" on Homebrew also installs Oracle's OpenJDK builds. There is another adoptopenjdk cask on Homebrew. As with many homebrew packages, they are packaged by contributors, not official.
-- AdoptOpenJDK has official Docker images based on Alpine Linux.
+- Note that AdoptOpenJDK 's' Alpine Linux (and other OS) images are unofficial. The only official ones and based on Ubuntu and Windows.
+    - This may be a potential issue for some customers?
 
 ## App Server Support
 
